@@ -1,0 +1,45 @@
+{
+  "id": "dc_1840",
+  "intent_id": "pi_1840",
+  "outcome": "proceed",
+  "reasons": [
+    {
+      "code": "within_rules"
+    }
+  ],
+  "checks": [
+    {
+      "rule": "payee_allowed",
+      "result": "pass",
+      "limit_set_by": "person"
+    },
+    {
+      "rule": "per_payment_limit",
+      "result": "pass",
+      "limit_set_by": "rail",
+      "detail": "₹1,840 of ₹5,000"
+    },
+    {
+      "rule": "monthly_limit",
+      "result": "pass",
+      "limit_set_by": "person",
+      "detail": "₹8,160 left of ₹10,000"
+    },
+    {
+      "rule": "amount_over_usual",
+      "result": "pass",
+      "limit_set_by": "person",
+      "detail": "1.05× usual"
+    }
+  ],
+  "evaluated_by": {
+    "type": "policy_engine",
+    "id": "pe_1",
+    "name": "PAX policy engine"
+  },
+  "evaluated_at": "2026-12-04T09:01:02+05:30",
+  "next_action": {
+    "type": "confirm_tap"
+  },
+  "never_split": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "pax",
+  "description": "PAX: Claude skills for agentic payments: AI agents that find, prepare or make payments for people and businesses.",
+  "owner": {
+    "name": "KSP",
+    "url": "https://kspportfolio-one.vercel.app"
+  },
+  "plugins": [
+    {
+      "name": "pax",
+      "source": "./",
+      "description": "Design framework, flow library, rails and copy for agentic payments.",
+      "version": "0.1.0"
+    }
+  ]
+}

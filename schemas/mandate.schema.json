@@ -1,0 +1,319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Sthitapragna-009/PAX/main/schemas/mandate.schema.json",
+  "title": "PAX mandate",
+  "description": "The rules a person or business gives an agent before it can pay: scope, limits, when it must ask or hand over, how payments are approved, and when it ends. The policy engine reads this; the AI model cannot change it. Corresponds to an AP2 v0.2 open (constraint) mandate and to a UPI agent profile.",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "principal",
+    "agent",
+    "mode",
+    "scope",
+    "limits",
+    "approval",
+    "payment_method",
+    "valid_from",
+    "valid_until",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Increase on every change. Receipts record the version that allowed the payment."
+    },
+    "principal": {
+      "$ref": "common.schema.json#/$defs/actor",
+      "description": "Whose money it is: a person or a business."
+    },
+    "agent": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "set_up_by": {
+      "$ref": "common.schema.json#/$defs/actor",
+      "description": "Who created the mandate. In B2B this is often an admin, not the spender."
+    },
+    "mode": {
+      "enum": [
+        "copilot",
+        "operator",
+        "delegated"
+      ],
+      "description": "copilot: the person approves each payment in a chat or app. operator: the agent works on websites or apps and hands over at the payment step. delegated: the agent pays within rules without a tap and notifies afterwards."
+    },
+    "use_case": {
+      "enum": [
+        "bills",
+        "shopping",
+        "subscriptions",
+        "bookings",
+        "travel",
+        "procurement",
+        "accounts_payable",
+        "payroll",
+        "other"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "allowed_payees": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/payee"
+          }
+        },
+        "blocked_payees": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "allow_new_payees": {
+          "type": "boolean",
+          "default": false
+        },
+        "person_to_person": {
+          "type": "boolean",
+          "default": false,
+          "description": "UPI agent profiles allow merchant payments only."
+        },
+        "schedule": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ]
+              }
+            },
+            "from_time": {
+              "type": "string",
+              "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+            },
+            "to_time": {
+              "type": "string",
+              "pattern": "^[0-2][0-9]:[0-5][0-9]$"
+            },
+            "timezone": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/limit"
+      },
+      "description": "Every limit that applies, including those set by the rail or issuer, so the interface can say which one blocked a payment. The lowest applicable limit wins."
+    },
+    "ask_when": {
+      "type": "array",
+      "description": "Conditions that turn a payment into a question.",
+      "items": {
+        "type": "object",
+        "required": [
+          "condition"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "condition": {
+            "enum": [
+              "amount_over_usual",
+              "price_change",
+              "fees_added",
+              "currency_conversion",
+              "non_refundable",
+              "new_merchant",
+              "item_changed",
+              "every_payment"
+            ]
+          },
+          "factor": {
+            "type": "number",
+            "minimum": 1,
+            "description": "For amount_over_usual, e.g. 1.5."
+          },
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "description": "For price_change, e.g. 5 for 5%."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "hand_over_when": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "condition"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "common.schema.json#/$defs/id"
+          },
+          "condition": {
+            "enum": [
+              "over_per_payment_limit",
+              "first_payment_to_payee",
+              "sensitive_change",
+              "credential_entry",
+              "amount_over"
+            ]
+          },
+          "amount": {
+            "$ref": "common.schema.json#/$defs/money"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "enum": [
+            "tap",
+            "biometric",
+            "pin",
+            "passkey",
+            "auto_with_notice",
+            "approver_chain"
+          ]
+        },
+        "approver_chain": {
+          "type": "array",
+          "description": "B2B: who approves, in order, and above which amount.",
+          "items": {
+            "type": "object",
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "type": "string"
+              },
+              "above": {
+                "$ref": "common.schema.json#/$defs/money"
+              },
+              "exclude_requester": {
+                "type": "boolean",
+                "default": true
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "undo_window_minutes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "For delegated mandates: how long the person can undo, where the rail and merchant allow it."
+        },
+        "notify": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "before_payment",
+              "after_payment",
+              "daily_digest",
+              "on_stop"
+            ]
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "payment_method": {
+      "$ref": "common.schema.json#/$defs/payment_method"
+    },
+    "rail": {
+      "type": "string",
+      "description": "e.g. 'upi', 'card', 'ach', 'sepa_instant', 'rtp', 'stablecoin'."
+    },
+    "valid_from": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "valid_until": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "inactivity_expiry_days": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "e.g. UPI agent access lapses after a period of no use."
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "paused",
+        "expired",
+        "revoked"
+      ]
+    },
+    "revocation": {
+      "type": "object",
+      "properties": {
+        "revoked_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "revoked_by": {
+          "$ref": "common.schema.json#/$defs/actor"
+        },
+        "channel": {
+          "enum": [
+            "app",
+            "notification",
+            "receipt",
+            "rules_dashboard",
+            "bank",
+            "support"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "authorised_with": {
+      "enum": [
+        "pin",
+        "passkey",
+        "biometric",
+        "otp",
+        "admin_approval",
+        "verifiable_credential"
+      ],
+      "description": "How the person approved the mandate itself."
+    }
+  },
+  "additionalProperties": false
+}

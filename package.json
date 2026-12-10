@@ -1,0 +1,15 @@
+{
+  "name": "pax",
+  "private": true,
+  "version": "0.1.0",
+  "description": "PAX: Payments Agent eXperience. Schemas, copy and checks.",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "license": "MIT"
+}

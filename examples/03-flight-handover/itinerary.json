@@ -1,0 +1,96 @@
+{
+  "id": "it_blr",
+  "mandate_id": "md_trip_01",
+  "title": "Bengaluru, 14–16 Dec",
+  "purpose": "personal",
+  "travellers": [
+    {
+      "id": "t1",
+      "name": "Asha Rao",
+      "is_payer": true
+    }
+  ],
+  "components": [
+    {
+      "id": "c_flight",
+      "type": "flight",
+      "summary": "DEL → BLR, Sun 14 Dec, 07:10, non-stop",
+      "merchant": {
+        "id": "m_flyright",
+        "display_name": "FlyRight",
+        "category": "airline",
+        "verification": {
+          "status": "verified",
+          "method": "Airline merchant ID"
+        }
+      },
+      "merchant_of_record": "FlyRight",
+      "status": "held",
+      "price": {
+        "amount_minor": 624800,
+        "currency": "INR"
+      },
+      "price_guaranteed": true,
+      "clocks": {
+        "offer_expires_at": "2026-12-04T10:00:00+05:30",
+        "price_guaranteed_until": "2026-12-04T09:40:00+05:30",
+        "payment_required_by": "2026-12-04T09:40:00+05:30"
+      },
+      "refund_terms": {
+        "refundable": "partial",
+        "summary": "Cancel up to 24 h before: ₹3,500 back."
+      },
+      "intent_id": "pi_6248"
+    },
+    {
+      "id": "c_hotel",
+      "type": "hotel",
+      "summary": "2 nights, Indiranagar",
+      "merchant": {
+        "id": "m_hotel",
+        "display_name": "Lakeview Stay",
+        "category": "hotel",
+        "verification": {
+          "status": "verified"
+        }
+      },
+      "merchant_of_record": "Lakeview Stay",
+      "status": "offered",
+      "price": {
+        "amount_minor": 540000,
+        "currency": "INR"
+      },
+      "price_guaranteed": false,
+      "refund_terms": {
+        "refundable": "full",
+        "summary": "Free cancellation until 12 Dec, 6 pm."
+      },
+      "depends_on": [
+        "c_flight"
+      ]
+    }
+  ],
+  "booking_policy": {
+    "strategy": "hold_all_then_pay",
+    "on_failure": "ask",
+    "failure_cost_note": "If the hotel fails after the flight is paid, cancelling the flight returns ₹3,500 of ₹6,248."
+  },
+  "split": {
+    "method": "one_payer"
+  },
+  "totals": {
+    "held": {
+      "amount_minor": 624800,
+      "currency": "INR"
+    },
+    "paid": {
+      "amount_minor": 0,
+      "currency": "INR"
+    },
+    "to_pay": {
+      "amount_minor": 1164800,
+      "currency": "INR"
+    }
+  },
+  "status": "awaiting_approval"
+}

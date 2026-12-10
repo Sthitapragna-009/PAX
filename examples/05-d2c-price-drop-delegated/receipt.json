@@ -1,0 +1,88 @@
+{
+  "id": "rc_shoes",
+  "intent_id": "pi_shoes",
+  "paid_by_agent": {
+    "type": "agent",
+    "id": "ag_shop",
+    "name": "Shopping agent",
+    "provider": "Example AI host"
+  },
+  "on_behalf_of": {
+    "type": "person",
+    "id": "u_sam",
+    "name": "Sam Lee"
+  },
+  "approved": {
+    "method": "auto_within_rules",
+    "at": "2026-12-09T07:58:00-08:00"
+  },
+  "allowed_by": {
+    "mandate_id": "md_shoes",
+    "mandate_version": 1,
+    "summary": "Your rule: buy Trail Runner 2, size 9, if it drops under $130"
+  },
+  "payee": {
+    "id": "m_trail",
+    "display_name": "TrailCo",
+    "category": "outdoor apparel",
+    "verification": {
+      "status": "verified",
+      "method": "Card network merchant ID"
+    }
+  },
+  "amount": {
+    "amount_minor": 12499,
+    "currency": "USD"
+  },
+  "line_items": [
+    {
+      "description": "Trail Runner 2, size 9",
+      "amount": {
+        "amount_minor": 11999,
+        "currency": "USD"
+      },
+      "kind": "item"
+    },
+    {
+      "description": "Shipping",
+      "amount": {
+        "amount_minor": 500,
+        "currency": "USD"
+      },
+      "kind": "shipping"
+    }
+  ],
+  "payment_method": {
+    "type": "agent_token",
+    "label": "Visa •••• 4421",
+    "token_scope": {
+      "merchant_ids": [
+        "m_trail"
+      ],
+      "max_amount": {
+        "amount_minor": 13000,
+        "currency": "USD"
+      },
+      "single_use": true,
+      "expires_at": "2026-12-31T23:59:00-08:00"
+    }
+  },
+  "rail_reference": "Order TC-55812",
+  "merchant_of_record": "TrailCo",
+  "status": "paid",
+  "paid_at": "2026-12-09T07:58:03-08:00",
+  "refund_terms": {
+    "refundable": "full",
+    "summary": "Free returns for 30 days."
+  },
+  "actions": {
+    "undo_until": "2026-12-10T07:58:00-08:00",
+    "dispute": true,
+    "dispute_reasons": [
+      "agent_bought_wrong_item",
+      "agent_not_allowed",
+      "not_received"
+    ],
+    "revoke_mandate": true
+  }
+}

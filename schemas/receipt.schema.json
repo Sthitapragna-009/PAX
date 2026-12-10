@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Sthitapragna-009/PAX/main/schemas/receipt.schema.json",
+  "title": "PAX agent receipt",
+  "description": "What happened after an agent-initiated payment: who paid, for whom, who approved and how, which rule allowed it, the rail reference, and how to undo, dispute or revoke. No shipped product records the rule that allowed a payment; PAX makes it a required field.",
+  "type": "object",
+  "required": ["id", "intent_id", "paid_by_agent", "on_behalf_of", "approved", "allowed_by", "payee", "amount", "status", "paid_at", "actions"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "intent_id": { "$ref": "common.schema.json#/$defs/id" },
+    "paid_by_agent": { "$ref": "common.schema.json#/$defs/actor" },
+    "on_behalf_of": { "$ref": "common.schema.json#/$defs/actor" },
+    "approved": {
+      "type": "object",
+      "required": ["method"],
+      "properties": {
+        "method": { "enum": ["tap", "biometric", "pin", "passkey", "otp", "3ds", "auto_within_rules", "approver_chain"] },
+        "by": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/actor" } },
+        "at": { "$ref": "common.schema.json#/$defs/timestamp" }
+      },
+      "additionalProperties": false
+    },
+    "allowed_by": {
+      "type": "object",
+      "required": ["mandate_id", "mandate_version", "summary"],
+      "properties": {
+        "mandate_id": { "$ref": "common.schema.json#/$defs/id" },
+        "mandate_version": { "type": "integer", "minimum": 1 },
+        "summary": { "type": "string", "description": "The rule in plain words, e.g. 'Saved biller, under your ₹5,000 limit'." }
+      },
+      "additionalProperties": false
+    },
+    "payee": { "$ref": "common.schema.json#/$defs/payee" },
+    "amount": { "$ref": "common.schema.json#/$defs/money" },
+    "line_items": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/line_item" } },
+    "payment_method": { "$ref": "common.schema.json#/$defs/payment_method" },
+    "rail_reference": { "type": "string", "description": "UTR, ARN, order ID or other reference a bank or merchant can trace." },
+    "merchant_of_record": { "type": "string" },
+    "status": { "enum": ["paid", "pending", "failed", "unknown", "refunded", "partially_refunded", "disputed", "reversed"] },
+    "paid_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "refund_terms": { "$ref": "common.schema.json#/$defs/refund_terms" },
+    "actions": {
+      "type": "object",
+      "required": ["revoke_mandate"],
+      "properties": {
+        "undo_until": { "$ref": "common.schema.json#/$defs/timestamp", "description": "Only when the rail and merchant actually allow undo." },
+        "cancel_until": { "$ref": "common.schema.json#/$defs/timestamp" },
+        "dispute": { "type": "boolean" },
+        "dispute_reasons": {
+          "type": "array",
+          "items": { "enum": ["agent_bought_wrong_item", "agent_not_allowed", "not_received", "not_as_described", "charged_twice", "did_not_authorise"] }
+        },
+        "revoke_mandate": { "const": true, "description": "Every receipt offers one-tap revocation." }
+      },
+      "additionalProperties": false
+    },
+    "spent_this_period": { "$ref": "common.schema.json#/$defs/money" },
+    "left_this_period": { "$ref": "common.schema.json#/$defs/money" }
+  },
+  "additionalProperties": false
+}

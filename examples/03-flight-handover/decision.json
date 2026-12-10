@@ -1,0 +1,39 @@
+{
+  "id": "dc_6248",
+  "intent_id": "pi_6248",
+  "outcome": "hand_over",
+  "reasons": [
+    {
+      "code": "over_per_payment_limit",
+      "params": {
+        "amount": "₹6,248",
+        "limit": "₹5,000",
+        "set_by": "rail"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "rule": "payee_allowed",
+      "result": "pass"
+    },
+    {
+      "rule": "per_payment_limit",
+      "result": "fail",
+      "limit_set_by": "rail",
+      "detail": "₹6,248 is over the ₹5,000 UPI agent limit"
+    }
+  ],
+  "evaluated_by": {
+    "type": "policy_engine",
+    "id": "pe_1",
+    "name": "PAX policy engine"
+  },
+  "evaluated_at": "2026-12-04T09:20:00+05:30",
+  "next_action": {
+    "type": "authenticate",
+    "authenticate_with": "pin",
+    "expires_at": "2026-12-04T09:40:00+05:30"
+  },
+  "never_split": true
+}

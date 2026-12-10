@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Sthitapragna-009/PAX/main/schemas/payment-intent.schema.json",
+  "title": "PAX payment intent",
+  "description": "What the agent proposes to pay, with the evidence a person needs to decide in seconds. This is the object behind the approval card. Once approved it corresponds to an AP2 v0.2 closed checkout/payment mandate, or an ACP checkout session in ready_for_payment.",
+  "type": "object",
+  "required": [
+    "id",
+    "mandate_id",
+    "created_by",
+    "purpose",
+    "payee",
+    "totals",
+    "explanation",
+    "status",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mandate_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "mandate_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "created_by": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "on_behalf_of": {
+      "$ref": "common.schema.json#/$defs/actor"
+    },
+    "purpose": {
+      "type": "string",
+      "description": "The task in the person's words, e.g. 'Pay this month's electricity bill'."
+    },
+    "kind": {
+      "enum": [
+        "one_time",
+        "recurring_setup",
+        "recurring_charge",
+        "deposit",
+        "hold",
+        "refund_request",
+        "invoice_payment",
+        "payout"
+      ]
+    },
+    "payee": {
+      "$ref": "common.schema.json#/$defs/payee"
+    },
+    "line_items": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/line_item"
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": [
+        "total"
+      ],
+      "properties": {
+        "subtotal": {
+          "$ref": "common.schema.json#/$defs/money"
+        },
+        "fees": {
+          "$ref": "common.schema.json#/$defs/money"
+        },
+        "taxes": {
+          "$ref": "common.schema.json#/$defs/money"
+        },
+        "total": {
+          "$ref": "common.schema.json#/$defs/money",
+          "description": "The most prominent number on the approval card."
+        },
+        "fx": {
+          "type": "object",
+          "properties": {
+            "from": {
+              "$ref": "common.schema.json#/$defs/money"
+            },
+            "rate": {
+              "type": "number"
+            },
+            "markup_percent": {
+              "type": "number"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "agreed_total": {
+      "$ref": "common.schema.json#/$defs/money",
+      "description": "The total the person last saw and agreed to. If totals.total differs, the decision is ask: price_changed."
+    },
+    "context": {
+      "type": "object",
+      "description": "Evidence for the explanation line. Only facts the agent can show.",
+      "properties": {
+        "usual_amount": {
+          "$ref": "common.schema.json#/$defs/money"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "label",
+              "amount"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "common.schema.json#/$defs/money"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "alternatives_considered": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "e.g. 14 fares compared."
+        },
+        "selection_rule": {
+          "type": "string",
+          "description": "Why this option, e.g. 'Cheapest non-stop, as you asked'."
+        },
+        "source_document": {
+          "type": "string",
+          "description": "e.g. invoice number or bill reference the agent read."
+        }
+      },
+      "additionalProperties": false
+    },
+    "explanation": {
+      "type": "string",
+      "maxLength": 140,
+      "description": "One sentence: what, why, which rule. Shown on the card."
+    },
+    "refund_terms": {
+      "$ref": "common.schema.json#/$defs/refund_terms"
+    },
+    "hold": {
+      "type": "object",
+      "properties": {
+        "expires_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        },
+        "fee": {
+          "$ref": "common.schema.json#/$defs/money"
+        }
+      },
+      "additionalProperties": false
+    },
+    "itinerary_id": {
+      "$ref": "common.schema.json#/$defs/id",
+      "description": "If this intent is one part of a multi-part booking."
+    },
+    "payment_method": {
+      "$ref": "common.schema.json#/$defs/payment_method"
+    },
+    "decision_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "enum": [
+        "drafting",
+        "awaiting_decision",
+        "awaiting_person",
+        "awaiting_approvers",
+        "approved",
+        "paying",
+        "paid",
+        "failed",
+        "unknown",
+        "cancelled",
+        "expired"
+      ]
+    },
+    "created_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "idempotency_key": {
+      "type": "string",
+      "description": "Prevents paying twice if the agent retries."
+    }
+  },
+  "additionalProperties": false
+}

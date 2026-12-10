@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Sthitapragna-009/PAX/main/schemas/common.schema.json",
+  "title": "PAX common definitions",
+  "description": "Shared types used by every PAX schema. Amounts are integers in the currency's minor unit (paise, cents) to avoid rounding errors.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "amount_minor",
+        "currency"
+      ],
+      "properties": {
+        "amount_minor": {
+          "type": "integer",
+          "description": "Amount in minor units, e.g. 184000 for ₹1,840.00."
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217 code."
+        }
+      },
+      "additionalProperties": false
+    },
+    "actor": {
+      "type": "object",
+      "description": "Who did something. Agents are always named, never hidden behind the person they act for.",
+      "required": [
+        "type",
+        "id",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "person",
+            "business",
+            "agent",
+            "policy_engine",
+            "merchant",
+            "platform"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string",
+          "description": "For agents: who runs the model or app, e.g. the AI host."
+        },
+        "role": {
+          "type": "string",
+          "description": "For business users: role name, e.g. 'Finance approver'."
+        }
+      },
+      "additionalProperties": false
+    },
+    "payee": {
+      "type": "object",
+      "required": [
+        "id",
+        "display_name",
+        "verification"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "legal_name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "description": "Merchant category in plain words, e.g. 'electricity', 'airline'."
+        },
+        "mcc": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "handle_masked": {
+          "type": "string",
+          "description": "Masked account, VPA, IBAN or card reference shown to people, e.g. 'citypower@••bank', '•••• 4417'."
+        },
+        "verification": {
+          "type": "object",
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "verified",
+                "partial_match",
+                "no_match",
+                "unverified",
+                "not_available"
+              ]
+            },
+            "method": {
+              "type": "string",
+              "description": "How the payee was checked, e.g. 'NPCI verified merchant', 'Confirmation of Payee', 'Verification of Payee', 'card network merchant ID'. Agent-identity protocols such as Visa Trusted Agent Protocol verify the agent, not the payee."
+            },
+            "checked_at": {
+              "$ref": "#/$defs/timestamp"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "payment_method": {
+      "type": "object",
+      "required": [
+        "type",
+        "label"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "upi",
+            "card",
+            "agent_token",
+            "wallet",
+            "bank_transfer",
+            "bnpl",
+            "virtual_card",
+            "corporate_card",
+            "stablecoin",
+            "other"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "description": "What people see, e.g. 'State Bank •••• 4417'."
+        },
+        "token_scope": {
+          "type": "object",
+          "description": "For tokens issued to agents (agentic tokens, shared payment tokens, virtual cards): what the credential itself allows.",
+          "properties": {
+            "merchant_ids": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "max_amount": {
+              "$ref": "#/$defs/money"
+            },
+            "single_use": {
+              "type": "boolean"
+            },
+            "expires_at": {
+              "$ref": "#/$defs/timestamp"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "limit": {
+      "type": "object",
+      "description": "A spending limit and who set it. Showing who set each limit tells people which layer blocked a payment.",
+      "required": [
+        "amount",
+        "set_by"
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/money"
+        },
+        "period": {
+          "enum": [
+            "payment",
+            "day",
+            "week",
+            "month",
+            "first_24h",
+            "mandate_lifetime"
+          ]
+        },
+        "set_by": {
+          "enum": [
+            "person",
+            "business_policy",
+            "issuer",
+            "rail",
+            "regulator",
+            "ai_host",
+            "merchant",
+            "platform"
+          ]
+        },
+        "source_note": {
+          "type": "string",
+          "description": "e.g. 'NPCI OC-201B/2025-26'."
+        }
+      },
+      "additionalProperties": false
+    },
+    "outcome": {
+      "enum": [
+        "stop",
+        "hand_over",
+        "ask",
+        "proceed"
+      ]
+    },
+    "reason": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "payee_not_allowed",
+            "category_not_allowed",
+            "budget_exhausted",
+            "mandate_expired",
+            "mandate_revoked",
+            "mandate_paused",
+            "rail_not_permitted",
+            "payee_unverified",
+            "risk_blocked",
+            "instruction_conflict",
+            "outside_schedule",
+            "over_per_payment_limit",
+            "step_up_required",
+            "first_payment_to_payee",
+            "sensitive_change",
+            "credential_entry",
+            "second_approver_required",
+            "new_device_or_context",
+            "amount_unusual",
+            "price_changed",
+            "item_changed",
+            "fees_added",
+            "currency_conversion",
+            "non_refundable_terms",
+            "new_merchant",
+            "duplicate_suspected",
+            "partial_availability",
+            "hold_expiring",
+            "ambiguous_instruction",
+            "within_rules",
+            "within_rules_auto",
+            "cooling_off_hold",
+            "document_instruction",
+            "insufficient_funds",
+            "refund_as_credit"
+          ]
+        },
+        "params": {
+          "type": "object",
+          "description": "Values for the copy template, e.g. {\"factor\": 2.5, \"usual\": \"₹1,760\"}."
+        },
+        "rule_id": {
+          "$ref": "#/$defs/id",
+          "description": "The mandate rule that produced this reason."
+        }
+      },
+      "additionalProperties": false
+    },
+    "line_item": {
+      "type": "object",
+      "required": [
+        "description",
+        "amount"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amount": {
+          "$ref": "#/$defs/money"
+        },
+        "kind": {
+          "enum": [
+            "item",
+            "fee",
+            "tax",
+            "discount",
+            "fx_markup",
+            "shipping",
+            "deposit",
+            "hold_fee"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "refund_terms": {
+      "type": "object",
+      "properties": {
+        "refundable": {
+          "enum": [
+            "full",
+            "partial",
+            "none",
+            "credit_only"
+          ]
+        },
+        "free_cancel_until": {
+          "$ref": "#/$defs/timestamp"
+        },
+        "summary": {
+          "type": "string",
+          "description": "One plain sentence, e.g. 'Free cancellation until 12 Dec, 6 pm.'"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "run_blr",
+  "mandate_id": "md_trip_01",
+  "agent": {
+    "type": "agent",
+    "id": "ag_trip",
+    "name": "Trip agent",
+    "provider": "Example AI host"
+  },
+  "goal": "Cheapest non-stop to Bengaluru on 14 Dec, back 16 Dec",
+  "surface": "browser",
+  "status": "needs_you",
+  "plan_approved": true,
+  "steps": [
+    {
+      "id": "s1",
+      "label": "Searched 6 airlines",
+      "detail": "Non-stop only, as you asked",
+      "status": "done"
+    },
+    {
+      "id": "s2",
+      "label": "Picked the cheapest of 14 fares",
+      "detail": "FlyRight 07:10 · ₹6,248",
+      "status": "done"
+    },
+    {
+      "id": "s3",
+      "label": "Holding seat 12A",
+      "detail": "Price locked · 18:42 left",
+      "status": "done",
+      "touches_money": false
+    },
+    {
+      "id": "s4",
+      "label": "Your turn: pay ₹6,248 by PIN",
+      "detail": "Over ₹5,000, so it hands over",
+      "status": "needs_you",
+      "touches_money": true
+    }
+  ],
+  "holds": [
+    {
+      "description": "Seat 12A, FlyRight 07:10",
+      "amount": {
+        "amount_minor": 624800,
+        "currency": "INR"
+      },
+      "expires_at": "2026-12-04T09:40:00+05:30"
+    }
+  ],
+  "live_view": {
+    "available": true,
+    "site": "flyright.example",
+    "sensitive_paused": true
+  },
+  "needs_you": {
+    "reason": {
+      "code": "over_per_payment_limit"
+    },
+    "intent_id": "pi_6248",
+    "since": "2026-12-04T09:20:00+05:30"
+  },
+  "controls": {
+    "can_stop": true,
+    "can_pause": true,
+    "can_take_over": true,
+    "stop_effect": "Releases the seat hold"
+  },
+  "spent_so_far": {
+    "amount_minor": 0,
+    "currency": "INR"
+  },
+  "updated_at": "2026-12-04T09:21:18+05:30"
+}

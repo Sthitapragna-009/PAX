@@ -1,0 +1,92 @@
+{
+  "id": "md_shoes",
+  "version": 1,
+  "principal": {
+    "type": "person",
+    "id": "u_sam",
+    "name": "Sam Lee"
+  },
+  "agent": {
+    "type": "agent",
+    "id": "ag_shop",
+    "name": "Shopping agent",
+    "provider": "Example AI host"
+  },
+  "set_up_by": {
+    "type": "person",
+    "id": "u_sam",
+    "name": "Sam Lee"
+  },
+  "mode": "delegated",
+  "use_case": "shopping",
+  "scope": {
+    "categories": [
+      "running shoes"
+    ],
+    "allowed_payees": [
+      {
+        "id": "m_trail",
+        "display_name": "TrailCo",
+        "category": "outdoor apparel",
+        "verification": {
+          "status": "verified",
+          "method": "Card network merchant ID"
+        }
+      }
+    ],
+    "allow_new_payees": false
+  },
+  "limits": [
+    {
+      "amount": {
+        "amount_minor": 13000,
+        "currency": "USD"
+      },
+      "period": "payment",
+      "set_by": "person"
+    },
+    {
+      "amount": {
+        "amount_minor": 13000,
+        "currency": "USD"
+      },
+      "period": "mandate_lifetime",
+      "set_by": "person"
+    }
+  ],
+  "ask_when": [
+    {
+      "condition": "fees_added"
+    },
+    {
+      "condition": "item_changed"
+    }
+  ],
+  "approval": {
+    "method": "auto_with_notice",
+    "undo_window_minutes": 1440,
+    "notify": [
+      "after_payment"
+    ]
+  },
+  "payment_method": {
+    "type": "agent_token",
+    "label": "Visa •••• 4421",
+    "token_scope": {
+      "merchant_ids": [
+        "m_trail"
+      ],
+      "max_amount": {
+        "amount_minor": 13000,
+        "currency": "USD"
+      },
+      "single_use": true,
+      "expires_at": "2026-12-31T23:59:00-08:00"
+    }
+  },
+  "rail": "card",
+  "valid_from": "2026-12-01T00:00:00-08:00",
+  "valid_until": "2026-12-31T23:59:00-08:00",
+  "status": "active",
+  "authorised_with": "passkey"
+}

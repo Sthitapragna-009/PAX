@@ -1,0 +1,47 @@
+{
+  "id": "ar_208",
+  "intent_id": "pi_inv208",
+  "prepared_by": {
+    "type": "agent",
+    "id": "ag_ap",
+    "name": "AP agent",
+    "provider": "Example AP platform"
+  },
+  "requested_for": {
+    "type": "business",
+    "id": "cc_ops",
+    "name": "Operations cost centre"
+  },
+  "control_model": "agent_prepares_human_approves",
+  "policy": {
+    "name": "Supplier payments over ₹1 lakh",
+    "matched_rules": [
+      "two approvers over ₹1,00,000",
+      "hold 48 h after bank-detail change"
+    ],
+    "in_policy": true
+  },
+  "agent_summary": "3-way match passed: PO 4471, GRN 0921, INV-208. Vendor GSTIN active. Bank account changed yesterday and is not yet confirmed by phone.",
+  "risk_signals": [
+    "bank_details_changed"
+  ],
+  "steps": [
+    {
+      "role": "Finance manager",
+      "approver": {
+        "type": "person",
+        "id": "u_meera",
+        "name": "Meera Iyer",
+        "role": "Finance manager"
+      },
+      "status": "waiting"
+    },
+    {
+      "role": "CFO",
+      "status": "waiting"
+    }
+  ],
+  "due_by": "2026-12-06T18:00:00+05:30",
+  "status": "waiting",
+  "created_at": "2026-12-04T11:02:05+05:30"
+}

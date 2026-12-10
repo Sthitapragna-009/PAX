@@ -1,0 +1,67 @@
+{
+  "$comment": "PAX reason codes. Each decision outcome carries one or more codes. Checks run in outcome order: stop, then hand_over, then ask, then proceed. The copy library (copy/strings.en.json) has a string for every code under reason.<code>.",
+  "version": "0.1.0",
+  "order": [
+    "stop",
+    "hand_over",
+    "ask",
+    "proceed"
+  ],
+  "outcomes": {
+    "stop": {
+      "meaning": "The agent must not pay. Nothing is held for the person to approve.",
+      "codes": {
+        "payee_not_allowed": "The payee is not on the allowed list, or is on the blocked list.",
+        "category_not_allowed": "The purchase category is outside the mandate scope.",
+        "budget_exhausted": "The period budget is used up.",
+        "mandate_expired": "The mandate's end date has passed.",
+        "mandate_revoked": "The person or business revoked the mandate.",
+        "mandate_paused": "The mandate is paused.",
+        "rail_not_permitted": "The rail does not allow this payment by an agent (for example person-to-person on UPI agent profiles).",
+        "payee_unverified": "The payee's identity could not be verified.",
+        "risk_blocked": "Risk systems blocked the payment. Never tell the person the word fraud; show a neutral reason and a next step.",
+        "instruction_conflict": "The request conflicts with a standing rule the person set.",
+        "outside_schedule": "The mandate only allows payments in certain hours or dates.",
+        "cooling_off_hold": "Payment waits until a cooling-off period ends, e.g. after a payee's bank details changed.",
+        "document_instruction": "A document or page the agent read contained instructions addressed to it. Nothing is changed or paid; the document is flagged.",
+        "insufficient_funds": "Not enough money in the account or budget source to pay."
+      }
+    },
+    "hand_over": {
+      "meaning": "The agent prepares everything, then hands the payment step to a human, who completes it with authentication.",
+      "codes": {
+        "over_per_payment_limit": "The amount is above the per-payment limit. Never split it to fit.",
+        "step_up_required": "The rail, issuer or regulation requires strong authentication (PIN, passkey, 3-D Secure, AFA).",
+        "first_payment_to_payee": "First payment to this payee.",
+        "sensitive_change": "The action changes something sensitive, such as payee bank details or a delivery address.",
+        "credential_entry": "The flow needs a sign-in or secret the agent must not see.",
+        "second_approver_required": "A business rule needs another person to approve (maker-checker).",
+        "new_device_or_context": "The person is on a new device or the agent is in a new context."
+      }
+    },
+    "ask": {
+      "meaning": "The agent pauses and asks a question. The person can approve, change or cancel.",
+      "codes": {
+        "amount_unusual": "The amount is outside the usual range by the person's own rule (for example over 1.5 times the usual).",
+        "price_changed": "The price changed since the person agreed to it.",
+        "item_changed": "An item was substituted, or the quantity or variant changed.",
+        "fees_added": "New fees, taxes or surcharges appeared.",
+        "currency_conversion": "The payment needs a currency conversion.",
+        "non_refundable_terms": "The purchase is non-refundable or has a strict cancellation policy.",
+        "new_merchant": "A merchant the agent has not used for this person before.",
+        "duplicate_suspected": "It looks like a payment already made.",
+        "partial_availability": "Only part of a booking or order is available.",
+        "hold_expiring": "A held price or seat is about to expire.",
+        "ambiguous_instruction": "The agent is not sure what the person meant.",
+        "refund_as_credit": "The merchant offers credit or a voucher instead of money back."
+      }
+    },
+    "proceed": {
+      "meaning": "Within the rules. The agent completes the payment after the mandate's approval method (one tap, or automatic with notification for delegated mandates).",
+      "codes": {
+        "within_rules": "Every check passed.",
+        "within_rules_auto": "Every check passed and the mandate allows payment without a tap. The person is notified and can undo where the rail allows."
+      }
+    }
+  }
+}

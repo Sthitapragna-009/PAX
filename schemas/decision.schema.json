@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Sthitapragna-009/PAX/main/schemas/decision.schema.json",
+  "title": "PAX decision",
+  "description": "The policy engine's verdict on a payment intent. Made by deterministic rules outside the AI model, in the fixed order stop, hand_over, ask, proceed. The interface renders one of four screens from this object.",
+  "type": "object",
+  "required": [
+    "id",
+    "intent_id",
+    "outcome",
+    "reasons",
+    "checks",
+    "evaluated_by",
+    "evaluated_at",
+    "next_action"
+  ],
+  "properties": {
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "intent_id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "outcome": {
+      "$ref": "common.schema.json#/$defs/outcome"
+    },
+    "reasons": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "common.schema.json#/$defs/reason"
+      },
+      "description": "Why. The first reason drives the headline; show the rest as a list."
+    },
+    "checks": {
+      "type": "array",
+      "description": "Every rule evaluated, in order, so the interface can show 'Checked: saved biller ✓, under ₹5,000 ✓…'.",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "result"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string",
+            "description": "e.g. 'payee_allowed', 'per_payment_limit', 'amount_over_usual'."
+          },
+          "result": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_applicable"
+            ]
+          },
+          "limit_set_by": {
+            "enum": [
+              "person",
+              "business_policy",
+              "issuer",
+              "rail",
+              "regulator",
+              "ai_host",
+              "merchant",
+              "platform"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "evaluated_by": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "name"
+      ],
+      "properties": {
+        "type": {
+          "const": "policy_engine"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evaluated_at": {
+      "$ref": "common.schema.json#/$defs/timestamp"
+    },
+    "next_action": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "none",
+            "confirm_tap",
+            "authenticate",
+            "answer_question",
+            "route_to_approvers",
+            "take_over",
+            "notify_only"
+          ]
+        },
+        "authenticate_with": {
+          "enum": [
+            "pin",
+            "passkey",
+            "biometric",
+            "otp",
+            "3ds"
+          ]
+        },
+        "question": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "expires_at": {
+          "$ref": "common.schema.json#/$defs/timestamp"
+        }
+      },
+      "additionalProperties": false
+    },
+    "never_split": {
+      "const": true,
+      "description": "The engine never splits an amount into smaller payments to fit a limit."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "stop"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_action": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "none",
+                  "notify_only"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "hand_over"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_action": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "authenticate",
+                  "route_to_approvers",
+                  "take_over"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "ask"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_action": {
+            "properties": {
+              "type": {
+                "const": "answer_question"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "proceed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "next_action": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "confirm_tap",
+                  "notify_only"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": false
+}

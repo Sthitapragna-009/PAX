@@ -1,0 +1,49 @@
+{
+  "id": "dc_4380",
+  "intent_id": "pi_4380",
+  "outcome": "ask",
+  "reasons": [
+    {
+      "code": "amount_unusual",
+      "params": {
+        "factor": 2.5,
+        "usual": "₹1,760",
+        "amount": "₹4,380"
+      },
+      "rule_id": "r_usual"
+    }
+  ],
+  "checks": [
+    {
+      "rule": "payee_allowed",
+      "result": "pass"
+    },
+    {
+      "rule": "per_payment_limit",
+      "result": "pass",
+      "limit_set_by": "rail"
+    },
+    {
+      "rule": "amount_over_usual",
+      "result": "fail",
+      "limit_set_by": "person",
+      "detail": "2.5× usual; your rule asks above 1.5×"
+    }
+  ],
+  "evaluated_by": {
+    "type": "policy_engine",
+    "id": "pe_1",
+    "name": "PAX policy engine"
+  },
+  "evaluated_at": "2026-12-04T09:01:02+05:30",
+  "next_action": {
+    "type": "answer_question",
+    "question": "Pay ₹4,380 to City Power?",
+    "options": [
+      "Pay ₹4,380",
+      "Not now",
+      "Check the bill"
+    ]
+  },
+  "never_split": true
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Sthitapragna-009/PAX/main/schemas/agent-run.schema.json",
+  "title": "PAX agent run",
+  "description": "The live state of an agent working on a task that may end in a payment. Drives the 'agent at work' surface: step list, holds, live view, needs-you banner, Stop and Take over.",
+  "type": "object",
+  "required": ["id", "mandate_id", "agent", "goal", "status", "steps", "controls", "updated_at"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "mandate_id": { "$ref": "common.schema.json#/$defs/id" },
+    "agent": { "$ref": "common.schema.json#/$defs/actor" },
+    "goal": { "type": "string", "description": "The task in the person's words." },
+    "surface": { "enum": ["chat", "app", "browser", "background"] },
+    "status": { "enum": ["planning", "working", "needs_you", "paused", "taken_over", "stopped", "completed", "failed"] },
+    "plan_approved": { "type": "boolean", "description": "Whether the person approved the plan before work started." },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "status"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "label": { "type": "string", "maxLength": 60, "description": "Past tense when done: 'Searched 6 airlines'." },
+          "detail": { "type": "string", "maxLength": 80, "description": "Why or what was found: 'Non-stop only, as you asked'." },
+          "status": { "enum": ["pending", "active", "done", "skipped", "failed", "needs_you"] },
+          "touches_money": { "type": "boolean", "description": "Steps that hold or move money are marked, so the person can see where the line is." },
+          "started_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+          "ended_at": { "$ref": "common.schema.json#/$defs/timestamp" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "holds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["description", "expires_at"],
+        "properties": {
+          "description": { "type": "string" },
+          "amount": { "$ref": "common.schema.json#/$defs/money" },
+          "expires_at": { "$ref": "common.schema.json#/$defs/timestamp" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "live_view": {
+      "type": "object",
+      "properties": {
+        "available": { "type": "boolean" },
+        "site": { "type": "string", "description": "Domain the agent is on." },
+        "sensitive_paused": { "type": "boolean", "description": "Live view hides fields while the person types secrets." }
+      },
+      "additionalProperties": false
+    },
+    "needs_you": {
+      "type": "object",
+      "description": "Present when status is needs_you.",
+      "properties": {
+        "reason": { "$ref": "common.schema.json#/$defs/reason" },
+        "intent_id": { "$ref": "common.schema.json#/$defs/id" },
+        "since": { "$ref": "common.schema.json#/$defs/timestamp" }
+      },
+      "additionalProperties": false
+    },
+    "controls": {
+      "type": "object",
+      "required": ["can_stop"],
+      "properties": {
+        "can_stop": { "const": true, "description": "Stop is always available." },
+        "can_pause": { "type": "boolean" },
+        "can_take_over": { "type": "boolean" },
+        "stop_effect": { "type": "string", "description": "What stopping does to holds and carts, e.g. 'Releases the seat hold'." }
+      },
+      "additionalProperties": false
+    },
+    "spent_so_far": { "$ref": "common.schema.json#/$defs/money" },
+    "updated_at": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "additionalProperties": false
+}

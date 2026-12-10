@@ -1,0 +1,84 @@
+{
+  "id": "pi_4380",
+  "mandate_id": "md_bills_01",
+  "mandate_version": 3,
+  "created_by": {
+    "type": "agent",
+    "id": "ag_bills",
+    "name": "Bills agent",
+    "provider": "Example AI host"
+  },
+  "on_behalf_of": {
+    "type": "person",
+    "id": "u_asha",
+    "name": "Asha Rao"
+  },
+  "purpose": "Pay this month's electricity bill",
+  "kind": "one_time",
+  "payee": {
+    "id": "m_citypower",
+    "display_name": "City Power",
+    "category": "electricity",
+    "handle_masked": "citypower@••bank",
+    "verification": {
+      "status": "verified",
+      "method": "NPCI verified merchant",
+      "checked_at": "2026-12-04T09:00:00+05:30"
+    }
+  },
+  "line_items": [
+    {
+      "description": "Electricity, December 2026",
+      "amount": {
+        "amount_minor": 438000,
+        "currency": "INR"
+      },
+      "kind": "item"
+    }
+  ],
+  "totals": {
+    "total": {
+      "amount_minor": 438000,
+      "currency": "INR"
+    }
+  },
+  "context": {
+    "usual_amount": {
+      "amount_minor": 176000,
+      "currency": "INR"
+    },
+    "history": [
+      {
+        "label": "Sep",
+        "amount": {
+          "amount_minor": 165000,
+          "currency": "INR"
+        }
+      },
+      {
+        "label": "Oct",
+        "amount": {
+          "amount_minor": 191000,
+          "currency": "INR"
+        }
+      },
+      {
+        "label": "Nov",
+        "amount": {
+          "amount_minor": 172000,
+          "currency": "INR"
+        }
+      }
+    ],
+    "source_document": "Bill 2291-1226"
+  },
+  "explanation": "This bill is 2.5× your usual ₹1,760, so I'm asking before paying.",
+  "payment_method": {
+    "type": "upi",
+    "label": "State Bank •••• 4417"
+  },
+  "decision_id": "dc_4380",
+  "status": "awaiting_person",
+  "created_at": "2026-12-04T09:01:00+05:30",
+  "idempotency_key": "citypower-2291-2026-12"
+}

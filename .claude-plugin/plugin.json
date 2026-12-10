@@ -1,0 +1,13 @@
+{
+  "name": "pax",
+  "version": "0.1.0",
+  "description": "PAX (Payments Agent eXperience): Claude skills, JSON schemas and a copy library for designing products where AI agents find, prepare or make payments. B2B, B2C, D2C, B2B2C, marketplaces, bills, subscriptions, bookings and travel; global, with an India/UPI deep-dive.",
+  "author": {
+    "name": "KSP",
+    "url": "https://kspportfolio-one.vercel.app"
+  },
+  "homepage": "https://github.com/Sthitapragna-009/PAX",
+  "repository": "https://github.com/Sthitapragna-009/PAX",
+  "license": "MIT AND CC-BY-4.0",
+  "keywords": ["design", "ux", "agentic-ux", "agent-experience", "ai-agents", "payments", "fintech", "upi", "ap2", "acp", "checkout", "travel", "b2b"]
+}

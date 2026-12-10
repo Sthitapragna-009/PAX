@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Sthitapragna-009/PAX/main/schemas/approval-request.schema.json",
+  "title": "PAX approval request (B2B)",
+  "description": "A payment the agent prepared that needs one or more human approvers under business policy. The agent never counts as an approver. The requester never approves their own request.",
+  "type": "object",
+  "required": ["id", "intent_id", "prepared_by", "requested_for", "policy", "steps", "status", "created_at"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "intent_id": { "$ref": "common.schema.json#/$defs/id" },
+    "prepared_by": { "$ref": "common.schema.json#/$defs/actor", "description": "The agent." },
+    "requested_for": { "$ref": "common.schema.json#/$defs/actor", "description": "The employee, team or cost centre." },
+    "control_model": { "enum": ["agent_as_user", "agent_own_credential", "agent_prepares_human_approves"], "description": "How the agent sits in the permission system." },
+    "policy": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string" },
+        "matched_rules": { "type": "array", "items": { "type": "string" } },
+        "in_policy": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "agent_summary": { "type": "string", "maxLength": 280, "description": "The agent's recommendation and evidence, e.g. '3-way match passed: PO 4471, GRN 0921, invoice INV-208. Vendor GSTIN active.'" },
+    "risk_signals": {
+      "type": "array",
+      "items": { "enum": ["bank_details_changed", "new_vendor", "duplicate_invoice", "amount_over_po", "unusual_amount", "instructions_in_document", "vendor_tax_id_inactive"] },
+      "description": "instructions_in_document: the invoice or email contained text addressed to the agent. Treat as a prompt-injection attempt."
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role", "status"],
+        "properties": {
+          "role": { "type": "string" },
+          "approver": { "$ref": "common.schema.json#/$defs/actor" },
+          "status": { "enum": ["waiting", "approved", "rejected", "skipped", "escalated"] },
+          "decided_at": { "$ref": "common.schema.json#/$defs/timestamp" },
+          "comment": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "due_by": { "$ref": "common.schema.json#/$defs/timestamp" },
+    "status": { "enum": ["waiting", "approved", "rejected", "expired", "paid", "cancelled"] },
+    "created_at": { "$ref": "common.schema.json#/$defs/timestamp" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,108 @@
+{
+  "id": "md_bills_01",
+  "version": 3,
+  "principal": {
+    "type": "person",
+    "id": "u_asha",
+    "name": "Asha Rao"
+  },
+  "agent": {
+    "type": "agent",
+    "id": "ag_bills",
+    "name": "Bills agent",
+    "provider": "Example AI host"
+  },
+  "set_up_by": {
+    "type": "person",
+    "id": "u_asha",
+    "name": "Asha Rao"
+  },
+  "mode": "copilot",
+  "use_case": "bills",
+  "scope": {
+    "categories": [
+      "electricity",
+      "water",
+      "gas",
+      "broadband"
+    ],
+    "allowed_payees": [
+      {
+        "id": "m_citypower",
+        "display_name": "City Power",
+        "category": "electricity",
+        "handle_masked": "citypower@••bank",
+        "verification": {
+          "status": "verified",
+          "method": "NPCI verified merchant",
+          "checked_at": "2026-12-04T09:00:00+05:30"
+        }
+      }
+    ],
+    "allow_new_payees": false,
+    "person_to_person": false
+  },
+  "limits": [
+    {
+      "amount": {
+        "amount_minor": 500000,
+        "currency": "INR"
+      },
+      "period": "payment",
+      "set_by": "rail",
+      "source_note": "NPCI OC-201B/2025-26"
+    },
+    {
+      "amount": {
+        "amount_minor": 1500000,
+        "currency": "INR"
+      },
+      "period": "month",
+      "set_by": "rail",
+      "source_note": "NPCI OC-201B/2025-26"
+    },
+    {
+      "amount": {
+        "amount_minor": 1000000,
+        "currency": "INR"
+      },
+      "period": "month",
+      "set_by": "person"
+    }
+  ],
+  "ask_when": [
+    {
+      "id": "r_usual",
+      "condition": "amount_over_usual",
+      "factor": 1.5
+    },
+    {
+      "id": "r_price",
+      "condition": "price_change",
+      "percent": 0
+    }
+  ],
+  "hand_over_when": [
+    {
+      "id": "r_limit",
+      "condition": "over_per_payment_limit"
+    }
+  ],
+  "approval": {
+    "method": "tap",
+    "notify": [
+      "after_payment",
+      "on_stop"
+    ]
+  },
+  "payment_method": {
+    "type": "upi",
+    "label": "State Bank •••• 4417"
+  },
+  "rail": "upi",
+  "valid_from": "2026-12-01T00:00:00+05:30",
+  "valid_until": "2027-06-01T00:00:00+05:30",
+  "inactivity_expiry_days": 180,
+  "status": "active",
+  "authorised_with": "pin"
+}

@@ -1,0 +1,71 @@
+{
+  "id": "rc_1840",
+  "intent_id": "pi_1840",
+  "paid_by_agent": {
+    "type": "agent",
+    "id": "ag_bills",
+    "name": "Bills agent",
+    "provider": "Example AI host"
+  },
+  "on_behalf_of": {
+    "type": "person",
+    "id": "u_asha",
+    "name": "Asha Rao"
+  },
+  "approved": {
+    "method": "tap",
+    "by": [
+      {
+        "type": "person",
+        "id": "u_asha",
+        "name": "Asha Rao"
+      }
+    ],
+    "at": "2026-12-04T09:02:10+05:30"
+  },
+  "allowed_by": {
+    "mandate_id": "md_bills_01",
+    "mandate_version": 3,
+    "summary": "Saved biller, under your ₹5,000 limit"
+  },
+  "payee": {
+    "id": "m_citypower",
+    "display_name": "City Power",
+    "category": "electricity",
+    "handle_masked": "citypower@••bank",
+    "verification": {
+      "status": "verified",
+      "method": "NPCI verified merchant",
+      "checked_at": "2026-12-04T09:00:00+05:30"
+    }
+  },
+  "amount": {
+    "amount_minor": 184000,
+    "currency": "INR"
+  },
+  "payment_method": {
+    "type": "upi",
+    "label": "State Bank •••• 4417"
+  },
+  "rail_reference": "UTR 634812345678",
+  "merchant_of_record": "City Power",
+  "status": "paid",
+  "paid_at": "2026-12-04T09:02:12+05:30",
+  "actions": {
+    "dispute": true,
+    "dispute_reasons": [
+      "agent_bought_wrong_item",
+      "agent_not_allowed",
+      "charged_twice"
+    ],
+    "revoke_mandate": true
+  },
+  "spent_this_period": {
+    "amount_minor": 184000,
+    "currency": "INR"
+  },
+  "left_this_period": {
+    "amount_minor": 816000,
+    "currency": "INR"
+  }
+}

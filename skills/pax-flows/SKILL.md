@@ -1,6 +1,6 @@
 ---
 name: pax-flows
-description: Step-by-step agentic payment flows for every business model and use case, built on the PAX framework. Covers B2C and D2C shopping (copilot checkout, operator checkout on websites, price-drop auto-buy, grocery re-orders), bills and subscriptions (BBPS, e-mandates, cancelling and renegotiating), returns, refunds and disputes after an agent bought, single bookings (tables, appointments, tickets, rides, hotels), multi-part travel itineraries (holds and clocks, failure plans, group splits, disruptions), B2B (procurement, accounts payable, agent cards, payouts, business travel, admin consoles) and B2B2C platforms and marketplaces. Each flow lists actors, mandate, happy path, decision points, states, failure cases, copy keys, data objects and shipped examples. Use with pax-core when designing or reviewing any flow where an agent prepares or makes a payment.
+description: Step-by-step agentic payment flows for every business model and use case, built on the PAX framework. Covers B2C and D2C shopping (copilot checkout, operator checkout on websites, price-drop auto-buy, grocery re-orders), bills and subscriptions (BBPS, e-mandates, cancelling and renegotiating), returns, refunds and disputes after an agent bought, single bookings (tables, appointments, tickets, rides, hotels), multi-part travel itineraries (holds and clocks, failure plans, group splits, disruptions), paying for someone else (UPI Circle, family members and their agents), B2B (procurement, accounts payable, agent cards, payouts, business travel, admin consoles) and B2B2C platforms and marketplaces. Each flow lists actors, mandate, happy path, decision points, states, failure cases, copy keys, data objects and shipped examples. Use with pax-core when designing or reviewing any flow where an agent prepares or makes a payment.
 ---
 
 # pax-flows
@@ -25,6 +25,7 @@ Always load **pax-core** first (actors, modes, decision ladder, surfaces). Load 
 | `references/after-purchase.md` | Order tracking, returns, refunds, cancellations, disputes and chargebacks when an agent bought; liability |
 | `references/bookings.md` | Restaurant tables, appointments, event tickets, rides, hotels |
 | `references/travel-itineraries.md` | Flights and multi-part trips: three clocks, hold fees, failure plans, partial failure, schedule changes, group splits, business travel, India, EU and US refund rules |
+| `references/paying-for-others.md` | One person's money, another person's purchase: UPI Circle full and partial delegation, family members and their agents, receipts to both, who set the limit |
 | `references/b2b.md` | Procurement, accounts payable, agent cards, bulk payouts, business travel, admin consoles, prompt injection in invoices |
 | `references/b2b2c-and-marketplaces.md` | Platforms issuing agent credentials, embedded finance, marketplaces, seller payouts, the "acting for whom" chain |
 

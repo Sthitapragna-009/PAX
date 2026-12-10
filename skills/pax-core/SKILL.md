@@ -32,6 +32,7 @@ Pair with **pax-flows** (business models and use cases), **pax-rails** (protocol
 | `references/surfaces.md` | Anatomy and states of the five surfaces, with text wireframes |
 | `references/agent-experience.md` | AX: machine-readable values and states, agent identity, prompt-injection hygiene, checkout APIs |
 | `references/trust-and-evidence.md` | Survey and study evidence on trust in paying agents and what it means for design |
+| `references/outlook-2027.md` | What is live, in pilot or only reported (Dec 2026), the six patterns to design for in 2027, and the screens nobody has shipped yet |
 | `references/audit.md` | A scored checklist to review any agentic payment flow |
 
 Data specs live in the repo's `schemas/` folder (mandate, payment intent, decision, agent run, approval request, itinerary, receipt). Copy lives in `copy/strings.en.json`.

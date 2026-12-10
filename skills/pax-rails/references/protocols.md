@@ -14,7 +14,7 @@ None of these protocols is a payment rail. They carry consent, identity and chec
 | ACP | OpenAI and Stripe | Beta spec, latest 2026-04-17 | Drive a checkout session; pay with a one-time delegated token | Complete 3DS or sign-in when the session asks |
 | UCP (Google) | Google | Shipped to select merchants, early access; US (Jan 2026) and Canada (Nov 2026) | Fill the cart and checkout | Confirm "Review your order" with Google Pay |
 | Visa Intelligent Commerce + TAP | Visa | Live transactions in Europe from Jul 2026 | Present a signed agent identity; request a credential per purchase | Confirm each purchase instruction with a Payment Passkey |
-| Mastercard Agent Pay + Verifiable Intent | Mastercard | Announced Sep 2025 (US cardholders by holidays 2025); rollout unconfirmed; Verifiable Intent v0.1 | Use agentic tokens scoped by merchant, amount, time | Authenticate with a passkey; intent bound into a VI record |
+| Mastercard Agent Pay + Verifiable Intent | Mastercard | Live in the US (Citi and U.S. Bank cardholders first, Oct 2025; all US cardholders enabled by 28 Nov 2025); global rollout from 2026; Verifiable Intent v0.1 | Use agentic tokens scoped by merchant, amount, time | Authenticate with a passkey; intent bound into a VI record |
 | PayPal agentic services | PayPal | Shipped (Oct 2025), merchant access by request | Prepare the purchase on an AI surface | Approve inside PayPal |
 | Stripe Issuing for agents | Stripe | Announced 29 Apr 2026; GA vs preview unclear | Spend on its own virtual card within card controls | Set controls (business) or approve each spend in Link (consumer) |
 | x402 | x402 Foundation (Linux Foundation) | Operational 14 Jul 2026 | Pay per request from a stablecoin wallet | Usually nothing per payment; funds the wallet |
@@ -116,7 +116,8 @@ The agent can revoke an SPT. SPTs work for cards, Link, Apple Pay, Google Pay, K
 
 ## 5. Mastercard Agent Pay and Verifiable Intent
 
-- Announced Sep 2025: all US Mastercard cardholders to be enabled for Agent Pay by the 2025 holidays. Rollout is unconfirmed in a primary source [PRAC] ([Mastercard](https://www.mastercard.com/us/en/news-and-trends/press/2025/september/mastercard-unveils-new-tools-and-collaborations-to-power-smarter.html), 10 Sep 2025).
+- **Live.** Announced Sep 2025 ([Mastercard](https://www.mastercard.com/us/en/news-and-trends/press/2025/september/mastercard-unveils-new-tools-and-collaborations-to-power-smarter.html), 10 Sep 2025). On the Oct 2025 earnings call the CEO said the first agentic transaction had run on the network and Citi and U.S. Bank cardholders could use Agent Pay [PRAC] ([Digital Commerce 360](https://www.digitalcommerce360.com/2025/10/31/mastercard-agentic-commerce-is-here/), 31 Oct 2025). All US cardholders were to be enabled by 28 Nov 2025, with global deployment after [PRAC, secondary] ([American Banker](https://www.americanbanker.com/payments/news/mastercard-adds-agentic-ai-technology-ahead-of-black-friday)). First authenticated agentic transaction in India: New Delhi, June 2026 [PRAC, secondary] ([Reuters via Deccan Chronicle](https://www.deccanchronicle.com/technology/india-preparing-framework-to-let-ai-agents-make-small-upi-payments-without-approval-1983986), 1 Sep 2026).
+- **Agent Pay Trust Framework** (30 Sep 2026): identity, intent, controls, execution and intelligence signals that tell banks and merchants when an agent is involved and what it was asked to do. Mastercard's own example is a trip planner that books flight, hotel and transport with a single approval [PRAC] ([Mastercard](https://www.mastercard.com/europe/en/news-and-trends/press/2026/september/new-trust-and-intelligence-services.html)). Mastercard projects one in 10 consumers routinely using agents to buy by 2030 [PRAC].
 - **Verifiable Intent** (5 Mar 2026, with Google, open source) binds verified identity, the instructions given to the agent and the resulting transaction into one record [STD] ([FIDO Alliance](https://fidoalliance.org/mastercard-ai-payments-passkeys-fido-alliance/), 16 Apr 2026).
 - *(secondary)* Agentic tokens can be scoped by merchant, amount or time. VI fields include `amount_range`, `budget`, `allowed_merchants`, `allowed_payees`; L3 layers live at most one hour. VI 0.1 has no revocation protocol and leaves disputes out of scope [STD] ([atlas.merces.ai](https://atlas.merces.ai/p/mastercard-agent-pay/), 2026).
 
@@ -190,7 +191,7 @@ All rows are [INF].
 - UCP's full checkout status enum not found; only `ready_for_complete`.
 - Current scope of ChatGPT Instant Checkout not verified on an OpenAI page; secondary dates conflict.
 - Visa developer docs for exact VIC instruction fields were not read; VIC API shape is secondary.
-- Mastercard token-scoping parameter names and global rollout not confirmed in a primary source.
+- Mastercard token-scoping parameter names and the timing of the global rollout not confirmed in a primary source.
 - No ACP, Stripe, AP2 or VI rules on dispute liability beyond `adjustments[]` and evidence hashes.
 - Stripe Issuing for agents: GA vs preview unclear. Stripe's Machine Payments Protocol not researched.
 - No protocol documents India/UPI support. AP2's `allowed_pisps` hints at account-to-account use [INF].

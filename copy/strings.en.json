@@ -634,5 +634,19 @@
     "bill_history": "Last bills: {history}",
     "check_bill": "Check the bill",
     "change_rule": "Always pay {biller} up to {amount}?"
+  },
+  "proxy": {
+    "paid_from": "Paid from {payer}'s account",
+    "paid_for": "{person} paid {amount} to {payee} from your account",
+    "paid_for_agent": "{agent} paid {amount} to {payee} for {person}, from your account",
+    "left_month": "{amount} left from {payer} this month",
+    "limit_set_by": "Limit set by {payer}",
+    "ask_payer": "Ask {payer} for more",
+    "request_sent": "Sent to {payer} to approve",
+    "request_title": "{person} wants to pay {amount} to {payee}",
+    "approved_by": "Approved by {payer}",
+    "declined_by": "{payer} declined this",
+    "turned_off_by": "{payer} turned this off on {date}",
+    "remove_agent": "Turn off {agent} for {person}"
   }
 }

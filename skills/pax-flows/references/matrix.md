@@ -19,6 +19,7 @@ Find your row, then open the flow file. Modes and levels are PAX recommendations
 | Subscription renewals | Service | D / L3 | Subscriptions | `within_rules_auto`, `price_changed` (price rise) | Pre-debit notice; opt-out of one debit (India) | `subscriptions-and-bills.md` |
 | Cancel or renegotiate a subscription | Service | D with a confirm / L2 | Subscriptions | `credential_entry`, `ambiguous_instruction` | No payment; "in progress with provider" state | `subscriptions-and-bills.md` |
 | Returns, refunds, disputes | Merchant of record | C / L1 | — | `duplicate_suspected` | Refund timelines by rail | `after-purchase.md` |
+| Paying for a family member (they or their agent buy from your account) | Any merchant | D / L3 within your caps, or C / L1 with your PIN each time | Family | `within_rules_auto`, `over_per_payment_limit`, `budget_exhausted` | UPI Circle full or partial delegation: ₹5,000 a payment, ₹15,000 a month | `paying-for-others.md` |
 | Person-to-person (splitting, gifting) | — | C / L1 only | — | `rail_not_permitted` on UPI agent profiles | UPI agent profiles allow merchant payments only | `travel-itineraries.md` (splitting) |
 
 ## 2. Bookings and travel

@@ -75,7 +75,7 @@ Bold = the outcome to design first for that row [INF].
 4. **Does the market require strong authentication per payment?** EU card: plan a passkey or 3DS hand-over. India: UPI PIN unless delegated or e-mandate exempt [REG].
 5. **Who is merchant of record?** If not the AI host, refunds and support go to the merchant; say so on the proposal and receipt [PRAC] (Google, PayPal, ChatGPT checkout all keep the merchant as MoR).
 6. **Can the rail undo?** UPI and x402 cannot; Amazon-style 24h cancel needs the merchant to own fulfilment [PRAC] (UI patterns report). If no undo, ask before paying instead of notifying after.
-7. **Is the rail live for this person?** UPI Circle AI profiles are CUG; UAP is on hold; Mastercard Agent Pay's rollout is unconfirmed; Stripe Issuing for agents may be preview; Amex protection is announced. Design a fallback to UPI with PIN or a wallet sheet [INF].
+7. **Is the rail live for this person?** UPI Circle AI profiles are CUG; UAP is on hold; Mastercard Agent Pay is live for US cardholders, with other markets rolling out; Stripe Issuing for agents may be preview; Amex protection is announced. Design a fallback to UPI with PIN or a wallet sheet [INF].
 
 ## 5. Worked examples
 

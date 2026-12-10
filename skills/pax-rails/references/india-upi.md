@@ -101,6 +101,7 @@ The AFA-free ceiling rose from ₹5,000 to ₹15,000 on 16 Jun 2022 [REG] ([RBI 
 | Feb 2026 | Razorpay + NPCI CUG with Zomato, Swiggy, Zepto *(single source)* | Reserve Pay | – | Pilot | [tomcn.uk](https://tomcn.uk/news/2026-09-02-npci-uap-upi-circle-agentic-payments) [PRAC] |
 | 20 Feb 2026 | Razorpay + NPCI in Claude (Zomato lunch order) | UPI | Single confirmation | Shipped | [Razorpay](https://razorpay.com/newsroom/?p=4701) [PRAC] |
 | Jun 2026 | Pine Labs P3P, billed as India's first agentic payment protocol on UPI | UPI mandate | One upfront authorisation | Reported live | [Forkast](https://forkast.news/?p=129798) [PRAC] |
+| Jul 2026 | Ask Google Pay (Gemini in Google Pay India), opt-in, ten languages | — | Answers questions about your own UPI spending; does not pay | Live | [Shopifreaks](https://www.shopifreaks.com/google-launches-ask-google-pay-a-gemini-chatbot-that-breaks-down-upi-spending-in-10-indian-languages-alongside-an-sbi-card/) [PRAC] |
 | Sep 2026 | Amazon Pay Smart wallet (flights); Pine Labs + L&T Finance PLANET (flights within a limit) *(secondary)* | UPI | Biometric / user limit | GFF demo | [Rango](https://rango.design/articles/global-fintech-fest-2026-launches) [PRAC] |
 
 A news report says every transaction in the ChatGPT pilot needs user confirmation [PRAC] ([Patrika](https://www.patrika.com/en/national-news/npci-enables-upi-payments-via-chatgpt-pilot-project-in-process-20017430), Oct 2025).

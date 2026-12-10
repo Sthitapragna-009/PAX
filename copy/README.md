@@ -2,7 +2,7 @@
 
 Ready-to-use interface strings for agentic payments, keyed to the PAX data model.
 
-- `strings.en.json`: English. Every reason code in `schemas/reason-codes.json` has a `title`, a `body` and up to two actions (`primary`, `secondary`) under `reason.<code>`. Surface strings live under `surface.*`; flow-specific strings under `b2b.*`, `commerce.*`, `subs.*`, `booking.*` and `travel.*`.
+- `strings.en.json`: English. Every reason code in `schemas/reason-codes.json` has a `title`, a `body` and up to two actions (`primary`, `secondary`) under `reason.<code>`. Surface strings live under `surface.*`; flow-specific strings under `b2b.*`, `commerce.*`, `subs.*`, `booking.*`, `travel.*` and `proxy.*` (paying for someone else).
 - Placeholders in `{braces}` come from `decision.reasons[].params`, the payment intent, the mandate or the receipt.
 
 ## Use it

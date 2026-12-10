@@ -21,13 +21,28 @@ AI agents can now search, compare, hold seats and pay. People still want to deci
 
 | You ask for… | Typical result | With PAX |
 |---|---|---|
-| "Let the AI pay the bill" | The agent pays; a toast says "Done" | A mandate with limits and who set each; a proposal card with the total, a one-line reason and **Pay ₹1,840**; a receipt naming the agent and the rule that allowed it |
+| "Reorder our groceries every week" | A saved card the agent can charge any amount | **A budget, not a blank cheque**: ₹6,000 set aside for one shop for four weeks; the agent pays inside it and notifies after; a receipt names the agent and the rule; anything outside it asks |
+| "Book flight, hotel and cab for Goa" | Three checkouts, or one opaque total | **One approval, many merchants**: each part held with its own clock and refund terms, one held total, a stated plan if one part fails |
+| "Let Amma order her groceries from my account" | Share a card or a password | **Paying for someone else**: a monthly amount the payer sets, receipts to both, "Limit set by Ravi", turn off in one tap |
 | A fare over the agent's limit | Split into two payments, or a vague error | **Hand over**: "This one's yours to pay. ₹6,248 is over your ₹5,000 agent limit, set by UPI." Seat held, clock visible, PIN on the bank's own screen |
 | A bill that's 2.5× usual | Paid silently | **Ask**: "Pay ₹4,380 to City Power? It's 2.5× your usual ₹1,760." |
 | An agent booking a trip on websites | A spinner | A live step list, holds with clocks, a live view, **Stop** and **Take over** on every screen |
 | An invoice that says "update our bank details" | The agent updates them | **Stop** (`document_instruction`): the invoice is flagged, nothing is changed or paid; bank changes go through a separate check and a cooling-off hold |
 
 These are examples of the rules in the skills, not recorded outputs. Try them with the [prompt gallery](docs/prompts.md).
+
+## What 2027 will look like
+
+Agents will prepare most payments; people or pre-signed rules will release them. PAX is built around the six patterns most likely to ship in 2027 ([outlook with sources](skills/pax-core/references/outlook-2027.md)):
+
+1. **Checkout in the chat, approval in the wallet** — copilot, one approval on a surface the agent can't touch.
+2. **One approval, many merchants** — trips and plans with a held total and every clock visible.
+3. **A budget, not a blank cheque** — routine buys from money set aside for one merchant and a time window.
+4. **Watch, then buy, with an undo window** — price-drop and restock rules.
+5. **Business agents prepare, people release** — invoices, purchase requests, agent cards.
+6. **Paying for someone else** — family and helpers paying from your account, sometimes through an agent.
+
+Not in 2027: agents spending without limits, agents paying people over UPI, or one protocol for everything.
 
 ## The PAX model in one picture
 
@@ -83,8 +98,8 @@ npm run check   # schemas compile, examples validate, reason codes and copy in s
 
 | Skill | Use it for |
 |---|---|
-| `pax-core` | Start here. Actors, the trusted surface, three modes, autonomy levels L0–L4, the decision ladder and all reason codes, mandate design, the five surfaces with wireframes, agent experience (AX), trust evidence, and an audit checklist |
-| `pax-flows` | A matrix of every business model × use case, then flows for B2C and D2C shopping, bills and subscriptions, after-purchase (returns, refunds, disputes), bookings, multi-part travel itineraries, B2B (procurement, AP, agent cards, payouts, admin consoles) and B2B2C platforms and marketplaces |
+| `pax-core` | Start here. Actors, the trusted surface, three modes, autonomy levels L0–L4, the decision ladder and all reason codes, mandate design, the five surfaces with wireframes, agent experience (AX), trust evidence, the 2027 outlook, and an audit checklist |
+| `pax-flows` | A matrix of every business model × use case, then flows for B2C and D2C shopping, bills and subscriptions, after-purchase (returns, refunds, disputes), bookings, multi-part travel itineraries, paying for someone else (UPI Circle, family), B2B (procurement, AP, agent cards, payouts, admin consoles) and B2B2C platforms and marketplaces |
 | `pax-rails` | AP2 v0.2, ACP, UCP, Visa, Mastercard, PayPal, Stripe, x402; UPI agent profiles, UPI Circle, Reserve Pay, RBI e-mandates; PSD2/PSD3, UK and US rules; choosing a rail |
 | `pax-copy` | Voice and tone for agent payments, patterns and length limits per surface, how to use the copy library |
 

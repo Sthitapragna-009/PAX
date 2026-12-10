@@ -9,6 +9,13 @@ Try these with the PAX skills installed. For better answers, tell Claude the **b
 - *"Write all the notifications for a price-drop auto-buy agent, including undo and dispute."*
 - *"Design the cancel-a-subscription flow where the agent negotiates with the provider and it takes three days."*
 
+## 2027 patterns
+
+- *"Which of the six 2027 patterns fits our grocery app, and what should we design first?"*
+- *"Design a weekly grocery reorder that runs from a ₹6,000 UPI Reserve Pay block for four weeks: setup, the notification after each order, the receipt, and what happens when the basket goes over."*
+- *"My mother orders her groceries through an AI app and pays from my UPI Circle. Design both sides: her screens and mine."*
+- *"Design the receipt nobody has shipped: it names the agent and the rule that allowed the payment, with undo, dispute and revoke."*
+
 ## Bookings and travel
 
 - *"An agent is booking a flight, hotel and airport cab for a family of four. Design the itinerary screen with every clock and the failure plan if the hotel fails after the flight is paid."*
